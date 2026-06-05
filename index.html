@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeDex. Productions — By Berk</title>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg2: #f5f5f5;
+    --text: #000000;
+    --text-muted: #333333;
+    --text-dim: #888888;
+    --card-bg: #f0f0f0;
+    --card-border: #dddddd;
+    --accent: #000000;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 48px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid #e0e0e0;
+    animation: fadeDown 0.6s ease both;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .nav-brand {
+    display: flex; flex-direction: column; gap: 0;
+    text-decoration: none;
+  }
+  .nav-brand-main {
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #000;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .nav-brand-main .code-tag {
+    font-size: 0.75rem;
+    vertical-align: super;
+    margin-left: 2px;
+    opacity: 0.7;
+  }
+  .nav-brand-sub {
+    font-size: 0.55rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: #999;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .nav-links { display: flex; gap: 40px; }
+  .nav-links a {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em;
+    color: #666; text-decoration: none; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #000; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(0,0,0,0.03) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.3em;
+    color: #555; text-transform: uppercase; margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.6s 0.2s ease forwards;
+  }
+
+  .hero-title {
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 900;
+    font-size: clamp(4rem, 11vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: #000;
+    opacity: 0; animation: fadeUp 0.7s 0.35s ease forwards;
+  }
+  .hero-title .dot { color: #fff; }
+  .hero-title .tag {
+    font-size: 0.38em;
+    vertical-align: super;
+    font-weight: 700;
+    color: #bbb;
+    letter-spacing: 0;
+    margin-left: 6px;
+  }
+
+  .hero-sub-line {
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: #aaa;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 16px;
+    opacity: 0; animation: fadeUp 0.6s 0.5s ease forwards;
+  }
+  .hero-sub-line .by { font-size: 0.75em; color: #bbb; }
+
+  .hero-desc {
+    font-size: 1rem; font-weight: 400; color: #444;
+    max-width: 460px; line-height: 1.8;
+    margin-top: 36px;
+    opacity: 0; animation: fadeUp 0.6s 0.65s ease forwards;
+  }
+
+  .hero-cta {
+    display: flex; gap: 16px; margin-top: 48px;
+    opacity: 0; animation: fadeUp 0.6s 0.8s ease forwards;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 700; font-size: 0.8rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 14px 32px; border-radius: 2px;
+    text-decoration: none; cursor: pointer;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+    display: inline-block;
+  }
+  .btn-primary {
+    background: #000; color: #fff; border: 1px solid #000;
+  }
+  .btn-primary:hover { background: #222; border-color: #222; }
+  .btn-ghost {
+    background: transparent; color: #666; border: 1px solid #ccc;
+  }
+  .btn-ghost:hover { color: #000; border-color: #000; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%; height: 1px;
+    background: #e0e0e0;
+    margin: 0;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 48px 0; max-width: 1200px; margin: 0 auto; }
+
+  .sec-eyebrow {
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.35em;
+    color: #444; text-transform: uppercase; margin-bottom: 16px;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .sec-eyebrow.vis { opacity: 1; transform: translateY(0); }
+
+  .sec-title {
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #000;
+    margin-bottom: 56px;
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s 0.1s, transform 0.7s 0.1s;
+  }
+  .sec-title.vis { opacity: 1; transform: translateY(0); }
+  .sec-title .dim { color: #bbb; }
+
+  /* ── ABOUT GRID ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s 0.2s, transform 0.7s 0.2s;
+  }
+  .about-grid.vis { opacity: 1; transform: translateY(0); }
+
+  .info-block {
+    background: var(--card-bg);
+    padding: 36px 40px;
+    transition: background 0.25s;
+  }
+  .info-block:hover { background: #e8e8e8; }
+  .info-block h3 {
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 700; font-size: 0.65rem;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: #999; margin-bottom: 14px;
+  }
+  .info-block p {
+    font-size: 0.95rem; font-weight: 400; color: #444; line-height: 1.8;
+  }
+  .big-stat {
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 900; font-size: 5rem;
+    color: #000; line-height: 1; margin-bottom: 8px;
+  }
+  .big-stat span { color: #ccc; }
+
+  /* ── PROJECTS ── */
+  .projects-list {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+
+  .project-card {
+    background: var(--card-bg);
+    padding: 40px 44px;
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 24px;
+    text-decoration: none; color: var(--text);
+    position: relative; overflow: hidden;
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s, transform 0.6s, background 0.25s;
+  }
+  .project-card.vis { opacity: 1; transform: translateY(0); }
+  .project-card:hover { background: #e8e8e8; }
+
+  .project-num {
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 900; font-size: 0.65rem;
+    letter-spacing: 0.3em; color: #333;
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .project-badge {
+    display: inline-block;
+    font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    padding: 5px 12px; border: 1px solid #ccc;
+    color: #888; margin-bottom: 14px; border-radius: 2px;
+  }
+  .project-card h3 {
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 800; font-size: 2rem;
+    letter-spacing: -0.02em; color: #000;
+    margin-bottom: 12px; line-height: 1;
+    transition: color 0.25s;
+  }
+  .project-card:hover h3 { color: #222; }
+  .project-card p {
+    font-size: 0.9rem; font-weight: 400;
+    color: #555; line-height: 1.75; max-width: 520px;
+  }
+  .project-arrow {
+    width: 56px; height: 56px;
+    border: 1px solid #ccc; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; color: #aaa; flex-shrink: 0;
+    transition: border-color 0.25s, color 0.25s, background 0.25s, transform 0.25s;
+  }
+  .project-card:hover .project-arrow {
+    border-color: #000; color: #fff; background: #000; transform: rotate(45deg);
+  }
+
+  /* ── CONTACT ── */
+  .contact-wrap {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s 0.2s, transform 0.7s 0.2s;
+    padding-bottom: 100px;
+  }
+  .contact-wrap.vis { opacity: 1; transform: translateY(0); }
+
+  .contact-label {
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: #999; margin-bottom: 16px;
+  }
+  .contact-email {
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: #000; text-decoration: none;
+    letter-spacing: -0.02em;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 4px;
+    display: inline-block;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .contact-email:hover { border-color: #000; color: #333; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid #e0e0e0;
+    padding: 60px 48px 40px;
+    display: flex; flex-direction: column; align-items: center; gap: 28px;
+    position: relative; z-index: 1;
+  }
+  .footer-logo-block {
+    background: #000;
+    padding: 56px 90px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 4px;
+  }
+  .footer-logo-inner {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .footer-codedex {
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 800;
+    font-size: 3.4rem;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .footer-tag {
+    font-size: 1.05rem;
+    font-weight: 700;
+    vertical-align: super;
+    margin-left: 3px;
+    color: #fff;
+    letter-spacing: 0;
+  }
+  .footer-productions {
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #fff;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .footer-byberk {
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 400;
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .footer-copy {
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    color: #aaa; text-transform: uppercase;
+  }
+
+  /* ── PARTICLES CANVAS ── */
+  #particles-canvas {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  }
+
+  /* ── MISC ── */
+  main { position: relative; z-index: 1; }
+  .hero { position: relative; z-index: 1; padding-left: 48px; padding-right: 48px; max-width: 1200px; margin: 0 auto; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SCANLINE ── */
+  .scanline {
+    position: fixed; top: 0; left: 0; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.04), transparent);
+    opacity: 1; z-index: 9998; pointer-events: none;
+    animation: scanMove 8s linear infinite;
+  }
+  @keyframes scanMove { 0% { top: -2px; } 100% { top: 100vh; } }
+
+  @media (max-width: 700px) {
+    nav { padding: 18px 24px; }
+    .nav-links { gap: 20px; }
+    .hero, section { padding-left: 24px; padding-right: 24px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scanline"></div>
+<canvas id="particles-canvas"></canvas>
+
+<nav>
+  <a class="nav-brand" href="#">
+    <span class="nav-brand-main">CodeDex<span style="color:#000">.</span><span class="code-tag">&lt;/&gt;</span></span>
+    <span class="nav-brand-sub">Productions &nbsp;·&nbsp; By Berk</span>
+  </a>
+  <div class="nav-links">
+    <a href="#about" onclick="smoothScroll('about',event)">About</a>
+    <a href="#projects" onclick="smoothScroll('projects',event)">Projects</a>
+    <a href="#contact" onclick="smoothScroll('contact',event)">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">Web Developer &amp; Builder</div>
+  <div class="hero-title">
+    CodeDex<span class="dot">.</span><span class="tag">&lt;/&gt;</span>
+  </div>
+  <div class="hero-sub-line">
+    Productions &nbsp;<span class="by" style="color:#bbb">By Berk</span>
+  </div>
+  <p class="hero-desc">
+    I build stuff for the web and put it out there for people to use.
+    Got a schedule app and a cool intro page so far. More coming.
+  </p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#projects" onclick="smoothScroll('projects',event)">See My Work</a>
+    <a class="btn btn-ghost" href="#contact" onclick="smoothScroll('contact',event)">Get In Touch</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+<main>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-eyebrow">01 — Who</div>
+    <div class="sec-title">HEY, I'M BERK.<br><span class="dim">NICE TO MEET YOU.</span></div>
+    <div class="about-grid">
+      <div class="info-block">
+        <h3>What I do</h3>
+        <p>I make websites. Real ones that actually work. Started with a schedule app and an intro page, and not stopping there.</p>
+      </div>
+      <div class="info-block">
+        <h3>Projects out there</h3>
+        <div class="big-stat">0<span>2</span></div>
+        <p style="font-size:0.8rem;color:#aaa">live on github pages</p>
+      </div>
+      <div class="info-block">
+        <h3>How I build</h3>
+        <p>HTML, CSS, JavaScript. No fancy frameworks, just writing code and figuring things out as I go.</p>
+      </div>
+      <div class="info-block">
+        <h3>Where I am</h3>
+        <p>Online, mostly. Building things, breaking things, then fixing them again.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" style="margin-top:80px"></div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-eyebrow">02 — Work</div>
+    <div class="sec-title">MY PROJECTS.<br><span class="dim">CHECK THEM OUT.</span></div>
+    <div class="projects-list">
+
+      <a class="project-card" href="https://berksco0larea.github.io/The-objective/" target="_blank">
+        <div>
+          <div class="project-num">Project 01</div>
+          <span class="project-badge">Intro Page</span>
+          <h3>The Objective</h3>
+          <p>This is the intro to the Schedule app. Go here first if it's your first time, it sets everything up and gives you the vibe before you jump in.</p>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+
+      <a class="project-card" href="https://berksco0larea.github.io/Schedule/" target="_blank">
+        <div>
+          <div class="project-num">Project 02</div>
+          <span class="project-badge">Main App</span>
+          <h3>Schedule</h3>
+          <p>My schedule app. Built it from scratch so I could actually keep track of stuff. It works, it looks good, and I made it myself.</p>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+
+    </div>
+  </section>
+
+  <div class="divider" style="margin-top:80px"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-eyebrow">03 — Reach Out</div>
+    <div class="sec-title">HIT MY<br><span class="dim">INBOX.</span></div>
+    <div class="contact-wrap">
+      <div class="contact-label">Gmail</div>
+      <a class="contact-email" href="mailto:berkaktenlol@gmail.com">berkaktenlol@gmail.com</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-logo-block">
+    <div class="footer-logo-inner">
+      <div class="footer-codedex">CodeDex.<span class="footer-tag">&lt;/&gt;</span></div>
+      <div class="footer-productions">Productions</div>
+      <div class="footer-byberk">By Berk</div>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 CodeDex Productions — By Berk</div>
+</footer>
+
+<script>
+try {
+  /* ── SMOOTH SCROLL ── */
+  function smoothScroll(id, e) {
+    if (e) e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ── SCROLL REVEAL ── */
+  const revealEls = document.querySelectorAll('.sec-eyebrow, .sec-title, .about-grid, .contact-wrap, .project-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('vis'), 60);
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ── STAGGER PROJECT CARDS ── */
+  document.querySelectorAll('.project-card').forEach((card, i) => {
+    card.style.transitionDelay = (0.1 + i * 0.15) + 's';
+  });
+
+  /* ── PARTICLES ── */
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  if (canvas && ctx) {
+    resize();
+    window.addEventListener('resize', resize);
+    for (let i = 0; i < 40; i++) particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      r: Math.random() * 1.2 + 0.3,
+      alpha: Math.random() * 0.25 + 0.05
+    });
+    function drawParticles() {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+        if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = '#000000';
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = '#000000';
+            ctx.globalAlpha = (1 - dist/120) * 0.06;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+  }
+} catch(e) { console.warn('Script error:', e); }
+</script>
+</body>
+</html>
