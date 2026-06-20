@@ -273,6 +273,29 @@
     border-color: #000; color: #fff; background: #000; transform: rotate(45deg);
   }
 
+  /* ── SCRAPPED PROJECTS ── */
+  .scrapped-stamp {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 800; font-size: 0.65rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: #c4302b; border: 2px solid #c4302b;
+    padding: 5px 12px; border-radius: 2px;
+    transform: rotate(-3deg);
+    margin-bottom: 14px;
+  }
+  .scrapped-stamp .x { font-size: 0.85em; }
+  .project-card.scrapped { opacity: 0.85; }
+  .project-card.scrapped h3 {
+    color: #999;
+    text-decoration: line-through;
+    text-decoration-color: #c4302b;
+    text-decoration-thickness: 2px;
+  }
+  .project-card.scrapped p { color: #999; }
+  .project-card.scrapped .project-num { color: #aaa; }
+  .project-card.scrapped:hover h3 { color: #999; }
+
   /* ── CONTACT ── */
   .contact-wrap {
     opacity: 0; transform: translateY(24px);
@@ -436,7 +459,7 @@
       </div>
       <div class="info-block">
         <h3>Projects out there</h3>
-        <div class="big-stat">0<span>2</span></div>
+        <div class="big-stat">0<span>3</span></div>
         <p style="font-size:0.8rem;color:#aaa">live on github pages</p>
       </div>
       <div class="info-block">
@@ -458,8 +481,9 @@
     <div class="sec-title">MY PROJECTS.<br><span class="dim">CHECK THEM OUT.</span></div>
     <div class="projects-list">
 
-      <a class="project-card" href="https://berksco0larea.github.io/The-objective/" target="_blank">
+      <a class="project-card scrapped" href="https://berksco0larea.github.io/The-objective/" target="_blank">
         <div>
+          <div class="scrapped-stamp"><span class="x">✕</span> Scrapped</div>
           <div class="project-num">Project 01</div>
           <span class="project-badge">Intro Page</span>
           <h3>The Objective</h3>
@@ -468,12 +492,23 @@
         <div class="project-arrow">↗</div>
       </a>
 
-      <a class="project-card" href="https://berksco0larea.github.io/Schedule/" target="_blank">
+      <a class="project-card scrapped" href="https://berksco0larea.github.io/Schedule/" target="_blank">
         <div>
+          <div class="scrapped-stamp"><span class="x">✕</span> Scrapped</div>
           <div class="project-num">Project 02</div>
           <span class="project-badge">Main App</span>
           <h3>Schedule</h3>
           <p>My schedule app. Built it from scratch so I could actually keep track of stuff. It works, it looks good, and I made it myself.</p>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+
+      <a class="project-card" href="https://berksco0larea.github.io/GAMBLERS/" target="_blank">
+        <div>
+          <div class="project-num">Project 03</div>
+          <span class="project-badge">Game</span>
+          <h3>Gamblers</h3>
+          <p>A casino-style slot machine I built for fun. Spinning reels, a jackpot, an all-in button, and odds rigged hard against the player on purpose.</p>
         </div>
         <div class="project-arrow">↗</div>
       </a>
